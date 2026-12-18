@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crie o App da Sua Empresa com IA — sem saber programar</title>
+<meta name="description" content="Tutorial em PDF de 43 páginas, com comandos prontos: da ideia ao app funcionando, com clientes, agenda e Pix. Por Hami Marllus, tatuador desde 2017. R$ 27 no lançamento, garantia de 7 dias.">
+<meta property="og:title" content="Crie o App da Sua Empresa com IA — sem saber programar">
+<meta property="og:description" content="Um tatuador criou o app do próprio estúdio só conversando com IA. Aprenda o mesmo caminho em 43 páginas, com comandos prontos para copiar e colar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="capa-kiwify-01.png">
+<link rel="icon" href="capa-kiwify-01.png">
+<style>
+  :root{
+    --preto:#111111;
+    --branco:#ffffff;
+    --laranja:#f26a1b;
+    --cinza:#555555;
+    --linha:#e5e5e5;
+    --fundo:#fafafa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--preto);
+    background:var(--branco);
+    line-height:1.6;
+    font-size:17px;
+  }
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  .estreito{max-width:760px;margin:0 auto;padding:0 20px}
+
+  .topo{background:var(--preto);color:var(--branco);padding:14px 0}
+  .topo .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .topo strong{font-size:15px;letter-spacing:.02em}
+  .topo span{color:#cccccc;font-size:14px}
+
+  .hero{background:var(--preto);color:var(--branco);padding:48px 0 56px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+  .selo{
+    display:inline-block;color:var(--laranja);font-weight:700;font-size:13px;
+    letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;
+  }
+  h1{font-size:44px;line-height:1.12;letter-spacing:-.01em;margin-bottom:18px}
+  h1 em{font-style:normal;color:var(--laranja)}
+  .hero p.lead{font-size:19px;color:#e8e8e8;margin-bottom:26px;max-width:34em}
+  .preco-linha{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+  .preco{font-size:40px;font-weight:800}
+  .preco-antigo{color:#999999;text-decoration:line-through;font-size:20px}
+  .preco-nota{color:#cccccc;font-size:14px}
+  .btn{
+    display:inline-block;background:var(--laranja);color:var(--branco);
+    font-weight:700;font-size:18px;text-decoration:none;
+    padding:16px 30px;border-radius:8px;
+  }
+  .btn:hover{background:#d95a12}
+  .btn-nota{display:block;color:#bbbbbb;font-size:14px;margin-top:12px}
+  .hero img.capa{
+    width:100%;max-width:340px;display:block;margin:0 auto;
+    border-radius:6px;box-shadow:0 18px 44px rgba(0,0,0,.55);
+  }
+
+  section{padding:56px 0}
+  section.fundo{background:var(--fundo)}
+  h2{font-size:30px;line-height:1.2;margin-bottom:18px;letter-spacing:-.01em}
+  p{margin-bottom:16px}
+  p:last-child{margin-bottom:0}
+  .destaque{font-size:21px;font-weight:700;line-height:1.4}
+
+  ol.capitulos{list-style:none;counter-reset:cap;margin-top:8px}
+  ol.capitulos li{
+    counter-increment:cap;
+    padding:14px 0 14px 56px;position:relative;
+    border-bottom:1px solid var(--linha);
+  }
+  ol.capitulos li:last-child{border-bottom:none}
+  ol.capitulos li::before{
+    content:counter(cap);
+    position:absolute;left:0;top:12px;
+    width:36px;height:36px;border-radius:50%;
+    background:var(--preto);color:var(--branco);
+    font-weight:800;font-size:16px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  ol.capitulos strong{display:block;font-size:18px}
+  ol.capitulos span{color:var(--cinza)}
+
+  ul.simples{list-style:none;margin-top:4px}
+  ul.simples li{padding:8px 0 8px 30px;position:relative;border-bottom:1px solid var(--linha)}
+  ul.simples li:last-child{border-bottom:none}
+  ul.simples li::before{
+    content:"✓";position:absolute;left:2px;top:8px;
+    color:var(--laranja);font-weight:800;
+  }
+  ul.simples.nao li::before{content:"✕";color:#999999}
+
+  .duas-colunas{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+  .duas-colunas h3{font-size:20px;margin-bottom:10px}
+
+  .aviso{
+    border-left:4px solid var(--laranja);
+    padding:4px 0 4px 18px;margin-top:6px;
+  }
+  .aviso li{margin-bottom:10px}
+  .aviso ul{padding-left:18px}
+
+  .oferta{background:var(--preto);color:var(--branco);text-align:center;padding:64px 0}
+  .oferta h2{color:var(--branco)}
+  .oferta .preco{font-size:56px}
+  .oferta p{color:#dddddd;max-width:36em;margin-left:auto;margin-right:auto}
+  .oferta .garantia{margin-top:26px;font-size:16px;color:#ffffff}
+  .oferta .garantia strong{color:var(--laranja)}
+
+  details{border-bottom:1px solid var(--linha);padding:16px 0}
+  summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;color:var(--laranja);font-weight:800}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:10px;color:#333333}
+
+  footer{background:var(--preto);color:#aaaaaa;padding:28px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer strong{color:var(--branco)}
+
+  @media (max-width:760px){
+    body{font-size:16px}
+    h1{font-size:33px}
+    h2{font-size:25px}
+    .hero{padding:36px 0 44px}
+    .hero-grid{grid-template-columns:1fr;gap:32px}
+    .hero img.capa{max-width:280px}
+    .duas-colunas{grid-template-columns:1fr;gap:32px}
+    section{padding:44px 0}
+    .btn{display:block;text-align:center}
+    .oferta .preco{font-size:46px}
+  }
+</style>
+</head>
+<body>
+
+<!--
+  ============================================================
+  TROCAR ANTES DE PUBLICAR:
+  Substitua o valor de CHECKOUT_URL no script no fim desta
+  página pelo link de checkout da Kiwify.
+  Todos os botões de compra usam essa única variável.
+  ============================================================
+-->
+
+<header class="topo">
+  <div class="wrap">
+    <strong>Hami Marllus</strong>
+    <span>Tutorial em PDF · 43 páginas · comandos prontos</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="selo">Para donos de empresa</span>
+      <h1>Crie o app da sua empresa com IA — <em>sem saber programar</em></h1>
+      <p class="lead">Um tatuador criou o app do próprio estúdio e um sistema para vender a outros estúdios só conversando com IA. Neste tutorial de 43 páginas, você aprende o mesmo caminho: da ideia ao app funcionando, com comandos prontos para copiar e colar — sem escrever uma linha de código.</p>
+      <div class="preco-linha">
+        <span class="preco-antigo">R$ 47</span>
+        <span class="preco">R$ 27</span>
+        <span class="preco-nota">preço de lançamento · pagamento único</span>
+      </div>
+      <a class="btn" data-checkout href="CHECKOUT_URL">Quero o tutorial por R$ 27</a>
+      <span class="btn-nota">Entrega digital imediata · garantia de 7 dias</span>
+    </div>
+    <div>
+      <img class="capa" src="capa-kiwify-01.png" alt="Capa do tutorial Crie o App da Sua Empresa com IA, de Hami Marllus">
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="estreito">
+    <p class="destaque">Você não precisa de programador para ter o app da sua empresa. Precisa saber pedir do jeito certo.</p>
+  </div>
+</section>
+
+<section class="fundo">
+  <div class="estreito">
+    <h2>A história por trás do tutorial</h2>
+    <p><strong>Eu sou tatuador, não programador.</strong></p>
+    <p>Sou Hami Marllus, tatuador profissional desde 2017. Meu estúdio precisava organizar clientes, agenda e pagamentos, e eu não tinha como contratar uma equipe de tecnologia. Então fiz o que estava ao meu alcance: comecei a conversar com uma inteligência artificial e pedir, em português, o app que eu imaginava.</p>
+    <p>O resultado foi o app do meu próprio estúdio — com cadastro de clientes, agenda, pagamentos via Pix e painel de controle — funcionando de verdade, com clientes usando todos os dias. Depois, transformei essa experiência em um sistema completo para outros estúdios de tatuagem, a InkVault.</p>
+    <p>Este tutorial é o caminho que eu percorri, organizado para você repetir na sua empresa: o que pedir, em que ordem, o que aprovar antes de executar e os erros que eu cometi para você não repetir. Sem promessa de dinheiro fácil: é um método de trabalho, com custos e limites explicados na frente.</p>
+  </div>
+</section>
+
+<section>
+  <div class="estreito">
+    <h2>O que você vai aprender</h2>
+    <ol class="capitulos">
+      <li><strong>A ideia certa</strong><span>Escolher um primeiro app pequeno, útil e possível de terminar.</span></li>
+      <li><strong>Preparando o terreno</strong><span>Conta no Muse e a regra de ouro: plano primeiro, aprovar, depois executar.</span></li>
+      <li><strong>Regras antes da tela</strong><span>Desenhar cliente, preço e pagamento antes de qualquer visual.</span></li>
+      <li><strong>Criando o app</strong><span>Telas do cliente e painel do dono, com comandos prontos.</span></li>
+      <li><strong>Pagamento de verdade</strong><span>Pix manual e automático, comprovante e aprovação.</span></li>
+      <li><strong>Publicando</strong><span>Domínio, hospedagem, backup antes de cada versão e conferência ao vivo.</span></li>
+      <li><strong>Segurança e privacidade</strong><span>Senhas, dados dos clientes, termos e política sem dor de cabeça.</span></li>
+      <li><strong>Vendendo para outras empresas</strong><span>Transformar seu app em produto, com preço e teste grátis.</span></li>
+      <li><strong>Checklist final</strong><span>Biblioteca de comandos prontos, exercícios e os erros mais comuns — e como corrigir cada um.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="fundo">
+  <div class="estreito">
+    <h2>O que você recebe</h2>
+    <ul class="simples">
+      <li>PDF completo com 43 páginas, direto ao ponto e em português.</li>
+      <li>Comandos prontos para copiar, colar e adaptar ao seu negócio.</li>
+      <li>Checklist final de publicação e segurança.</li>
+      <li>Exercícios práticos em cada etapa, para sair do papel.</li>
+      <li>Entrega digital imediata após a confirmação do pagamento.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap duas-colunas">
+    <div>
+      <h3>Para quem é</h3>
+      <ul class="simples">
+        <li>Donos de empresa que querem organizar clientes, agenda e pagamentos.</li>
+        <li>Profissionais autônomos e prestadores de serviço.</li>
+        <li>Quem nunca programou, mas sabe explicar o próprio negócio.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Para quem não é</h3>
+      <ul class="simples nao">
+        <li>Quem procura renda garantida ou resultado sem trabalho.</li>
+        <li>Quem não quer revisar e aprovar cada etapa do app.</li>
+        <li>Quem precisa de um sistema gigante e complexo de imediato.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="fundo">
+  <div class="estreito">
+    <h2>Antes de comprar, saiba disto</h2>
+    <div class="aviso">
+      <ul>
+        <li>Você precisa da sua própria assinatura do Muse para construir o app. <strong>Ela não está incluída neste tutorial.</strong></li>
+        <li>Domínio e hospedagem são opcionais no começo e têm custo próprio quando você decidir publicar.</li>
+        <li>Pagamentos pelo app usam um provedor (como o Mercado Pago), que cobra taxa por transação.</li>
+        <li>O tutorial ensina o método. O resultado depende de você aplicar, revisar e testar.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="oferta">
+  <div class="estreito">
+    <h2>Comece pelo capítulo 1</h2>
+    <p>Seu negócio já tem as regras. Falta transformar essas regras em app. Escolha o menor app útil possível e construa a primeira versão conversando com a IA.</p>
+    <div class="preco-linha" style="justify-content:center;margin-top:24px">
+      <span class="preco-antigo">R$ 47</span>
+      <span class="preco">R$ 27</span>
+    </div>
+    <p>Preço de lançamento por tempo limitado. Depois dos primeiros depoimentos, o valor passa a R$ 47. Pagamento único, sem mensalidade deste produto.</p>
+    <p style="margin-top:24px">
+      <a class="btn" data-checkout href="CHECKOUT_URL">Quero o tutorial por R$ 27</a>
+    </p>
+    <p class="garantia"><strong>Garantia de 7 dias.</strong> Comprou, leu e achou que não é para você? Peça o reembolso em até 7 dias e receba seu dinheiro de volta, sem precisar se justificar.</p>
+  </div>
+</div>
+
+<section>
+  <div class="estreito">
+    <h2>Perguntas frequentes</h2>
+
+    <details>
+      <summary>Preciso saber programar?</summary>
+      <p>Não. Você descreve o que quer em português, aprova o plano e a IA constrói. Seu trabalho é conhecer o seu negócio e conferir cada etapa.</p>
+    </details>
+
+    <details>
+      <summary>Funciona para a minha empresa?</summary>
+      <p>O método serve para negócios que lidam com clientes, agenda, pedidos ou pagamentos — estúdios, clínicas, salões, lojas e prestadores de serviço. O tutorial mostra como adaptar as regras ao seu caso.</p>
+    </details>
+
+    <details>
+      <summary>Quanto custa manter o app depois de pronto?</summary>
+      <p>Depende do tamanho do seu negócio. Os custos possíveis são a sua assinatura do Muse, domínio e hospedagem quando publicar, e a taxa do provedor de pagamento sobre o que você receber. O capítulo de publicação mostra como começar pequeno e só gastar quando fizer sentido.</p>
+    </details>
+
+    <details>
+      <summary>Como recebo o tutorial?</summary>
+      <p>É um PDF digital. Após a confirmação do pagamento, a Kiwify libera o acesso e você baixa o arquivo para ler no celular ou no computador.</p>
+    </details>
+
+    <details>
+      <summary>O tutorial inclui a assinatura do Muse?</summary>
+      <p>Não. Ele ensina a usar a ferramenta; a assinatura é sua, contratada diretamente por você.</p>
+    </details>
+
+    <details>
+      <summary>Em quanto tempo meu app fica pronto?</summary>
+      <p>Depende da complexidade e do seu ritmo de revisão. O tutorial foi desenhado para você começar por um app pequeno e útil, em vez de tentar construir tudo de uma vez.</p>
+    </details>
+
+    <details>
+      <summary>E se eu não gostar?</summary>
+      <p>Você tem 7 dias de garantia para pedir reembolso total.</p>
+    </details>
+
+    <p style="margin-top:36px;text-align:center">
+      <a class="btn" data-checkout href="CHECKOUT_URL">Quero o tutorial por R$ 27</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><strong>Hami Marllus</strong> · Tatuador profissional desde 2017</span>
+    <span>Crie o App da Sua Empresa com IA · PDF de 43 páginas</span>
+  </div>
+</footer>
+
+<script>
+  // ==========================================================
+  // CHECKOUT_URL — TROCAR PELO LINK DA KIWIFY ANTES DE PUBLICAR
+  // Exemplo: "https://pay.kiwify.com.br/XXXXXXXX"
+  // ==========================================================
+  var CHECKOUT_URL = "https://pay.kiwify.com.br/M4uoBVB";
+
+  document.querySelectorAll("[data-checkout]").forEach(function (botao) {
+    botao.href = CHECKOUT_URL;
+  });
+</script>
+
+</body>
+</html>
